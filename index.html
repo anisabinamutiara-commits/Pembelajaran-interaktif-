@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Sistem Persamaan Linear Dua Variabel</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduLearn</span>
+                </div>
+                <div class="user-info hidden" id="userInfo">
+                    <div class="user-avatar" id="userAvatar">R</div>
+                    <span id="userName">Riza</span>
+                    <button class="btn-logout" id="logoutBtn" title="Keluar">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#" class="nav-link active" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" class="nav-link" data-page="materials"><i class="fas fa-book"></i> Materi</a></li>
+                <li><a href="#" class="nav-link" data-page="quiz"><i class="fas fa-tasks"></i> Kuis</a></li>
+                <li><a href="#" class="nav-link" data-page="progress"><i class="fas fa-chart-line"></i> Progress</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Welcome Screen -->
+            <section id="homePage" class="page">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h1>Selamat Datang di EduLearn</h1>
+                        <p>Masukkan nama Anda untuk memulai perjalanan belajar Anda</p>
+                        <div class="input-group">
+                            <input type="text" class="name-input" id="nameInput" placeholder="Nama Lengkap Anda">
+                            <button class="btn btn-primary" id="startLearning">
+                                <i class="fas fa-rocket"></i> Mulai Belajar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="materials-grid hidden" id="materialsHome">
+                    <h2 class="section-title">Materi Pembelajaran</h2>
+                    <div class="materials-container">
+                        <div class="material-card">
+                            <div class="material-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <div class="material-card-header">
+                                <h3>Sistem Persamaan Linear Dua Variabel (SPLDV)</h3>
+                            </div>
+                            <div class="material-card-body">
+                                <p>Mempelajari persamaan linear dua variabel dan penerapannya dalam kehidupan sehari-hari.</p>
+                                <div class="material-meta">
+                                    <span><i class="fas fa-clock"></i> 45 menit</span>
+                                    <span><i class="fas fa-question-circle"></i> 5 soal</span>
+                                </div>
+                            </div>
+                            <div class="material-card-footer">
+                                <button class="btn btn-outline" data-material="spldv">Jelajahi</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Materials Page -->
+            <section id="materialsPage" class="page hidden">
+                <div class="content-page">
+                    <div class="page-header">
+                        <h2 id="materialTitle">Sistem Persamaan Linear Dua Variabel (SPLDV)</h2>
+                        <div class="timer-container">
+                            <div class="timer-display">
+                                <i class="fas fa-clock"></i>
+                                <span id="studyTimer">15:00</span>
+                            </div>
+                            <div class="timer-label">Waktu Belajar</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timer-alert hidden" id="timerAlert">
+                        <div class="alert-content">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>Waktu Belajar Habis!</h4>
+                                <p>Silakan lanjutkan untuk mengerjakan soal</p>
+                            </div>
+                            <button class="btn btn-primary" id="startQuizFromTimer">Mulai Kuis</button>
+                        </div>
+                    </div>
+                    
+                    <div class="content-body" id="materialContent">
+                        <!-- Konten materi akan dimuat secara dinamis -->
+                    </div>
+                    <div class="content-actions">
+                        <button class="btn btn-secondary" id="backToMaterials">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </button>
+                        <button class="btn btn-primary" id="startQuiz">
+                            <i class="fas fa-play"></i> Mulai Kuis
+                        </button>
+                </div>
+            </section>
+            
+            <!-- Quiz Page -->
+            <section id="quizPage" class="page hidden">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2 id="quizTitle">Kuis: Sistem Persamaan Linear Dua Variabel</h2>
+                        <div class="quiz-timer">
+                            <i class="fas fa-stopwatch"></i>
+                            <span id="quizTimer">30:00</span>
+                        </div>
+                    </div>
+                    <div class="quiz-progress">
+                        <span id="currentQuestion">1</span> / <span id="totalQuestions">5</span>
+                    </div>
+                    <div id="quizQuestions">
+                        <!-- Soal kuis akan dimuat secara dinamis -->
+                    </div>
+                    <div class="quiz-navigation">
+                        <button class="btn btn-secondary" id="prevQuestion">
+                            <i class="fas fa-chevron-left"></i> Sebelumnya
+                        </button>
+                        <button class="btn btn-primary" id="nextQuestion">
+                            Selanjutnya <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="text-center mt-20">
+                        <button class="btn btn-accent" id="finishQuiz">
+                            <i class="fas fa-flag-checkered"></i> Selesai
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Results Page -->
+            <section id="resultsPage" class="page hidden">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h2>Hasil Kuis Anda</h2>
+                        <p id="quizSubtitle">Sistem Persamaan Linear Dua Variabel</p>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-circle" id="scoreCircle">
+                            <div class="score-text" id="scoreText">0%</div>
+                        </div>
+                        <div class="score-details">
+                            <h3 id="scoreMessage">Anda telah menyelesaikan kuis!</h3>
+                            <div class="score-stats">
+                                <div class="stat">
+                                    <span class="stat-value" id="correctAnswers">0</span>
+                                    <span class="stat-label">Benar</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="totalQuestionsResult">0</span>
+                                    <span class="stat-label">Total Soal</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-value" id="percentageResult">0%</span>
+                                    <span class="stat-label">Nilai</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="corrections" id="corrections">
+                        <!-- Koreksi jawaban akan dimuat secara dinamis -->
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="backToHome">
+                            <i class="fas fa-home"></i> Kembali ke Home
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Page -->
+            <section id="progressPage" class="page hidden">
+                <div class="progress-container">
+                    <h2>Progress Pembelajaran</h2>
+                    <div class="progress-cards">
+                        <div class="progress-card">
+                            <h3>Ringkasan</h3>
+                            <div class="progress-summary">
+                                <div class="summary-item">
+                                    <span class="summary-value" id="completedMaterials">0</span>
+                                    <span class="summary-label">Materi Selesai</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-value" id="averageScore">0%</span>
+                                    <span class="summary-label">Rata-rata Nilai</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="summary-value" id="totalQuizzes">0</span>
+                                    <span class="summary-label">Kuis Diselesaikan</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card">
+                            <h3>Detail Materi</h3>
+                            <div class="materials-progress" id="materialsProgress">
+                                <!-- Progress materi akan dimuat secara dinamis -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduLearn</span>
+                </div>
+                <p>&copy; 2023 EduLearn. Platform Belajar Interaktif</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>
